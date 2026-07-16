@@ -19,8 +19,11 @@ public class Users {
     @Column(nullable = false)
     private String role;
 
-    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL)
+    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL,orphanRemoval = true)
     private Marketing marketing;
+
+    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL,orphanRemoval = true)
+    private Teacher teacher;
 
     public Users() {
     }
@@ -73,5 +76,14 @@ public class Users {
 
     public void setMarketing(Marketing marketing) {
         this.marketing = marketing;
+    }
+
+
+    public Teacher getTeacher() {
+        return teacher;
+    }
+
+    public void setTeacher(Teacher teacher) {
+        this.teacher = teacher;
     }
 }
