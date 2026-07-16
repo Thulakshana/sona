@@ -1,8 +1,12 @@
 package org.example.sona.dto;
 
 public class MarketingRequest {
+
     private String fullname;
     private String email;
+
+    public MarketingRequest() {
+    }
 
     public String getFullname() {
         return fullname;
@@ -12,7 +16,6 @@ public class MarketingRequest {
         this.fullname = fullname;
     }
 
-
     public String getEmail() {
         return email;
     }
@@ -20,5 +23,4 @@ public class MarketingRequest {
     public void setEmail(String email) {
         this.email = email;
     }
-
 }
