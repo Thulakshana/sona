@@ -23,21 +23,21 @@ public class Sonacontroller {
         this.jwtUtil = jwtUtil;
     }
 
-    @PostMapping("/users/signup")
+    @PostMapping("/users/signup") //signup
     public Users signup(
             @RequestBody UserRequest request){
 
         return service.signup(request);
     }
 
-    @PostMapping("/users/login")
+    @PostMapping("/users/login") //logging
     public LoginResponse login(
             @RequestBody LogingRequest request){
 
         return service.login(request);
     }
 
-    @PostMapping("/teacher/profile")
+    @PostMapping("/teacher/profile") //get teacher inputs
     public Teacher createTeacher(
             @RequestBody TeacherRequest request,
             @RequestHeader("Authorization")
@@ -59,10 +59,9 @@ public class Sonacontroller {
     public Marketing createMarketing(
             @RequestBody MarketingRequest request,
             @RequestHeader("Authorization")
-            String header){
+            String header) {
 
-        String token =
-                header.substring(7);
+        String token = header.substring(7);
 
         String username =
                 jwtUtil.extract_token(token);
@@ -73,16 +72,13 @@ public class Sonacontroller {
         );
     }
 
-    @GetMapping("/admin/users")
+    @GetMapping("/admin/users") //get all users for admin
     public List<UserResponse> getAllUsers() {
-
         return service.getAllUsers();
     }
-    
-    @DeleteMapping("/admin/users/{id}")
-    public String deleteUser(
-            @PathVariable int id){
 
+    @DeleteMapping("/admin/users/{id}") //delete users for admin
+    public String deleteUser(@PathVariable int id) {
         return service.deleteUser(id);
     }
 

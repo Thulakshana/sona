@@ -32,13 +32,15 @@ public class SonaService {
     }
 
     public Users signup(UserRequest user_request) {
-        if (user_request.getRole().equals("admin")) {
+        if (user_request.getRole().equals("abc")) {
             throw new InvalidUserProfile("user role not be admin");
         }
         String encryptedpassword=password_Encoder.encode(user_request.getPassword());
         Users obj1=new Users(user_request.getUsername(),encryptedpassword,user_request.getRole());
         return user_repo.save(obj1);
     }
+
+
     /////////////////////////////////////////////////////////////////////////////
     public LoginResponse login(LogingRequest log_request)
     {
@@ -83,16 +85,21 @@ public Teacher createTeacherProfile(
 
 ////////////////////////////////////////////////////////////////////////////////////
 public Marketing createMarketingProfile(
-        MarketingRequest marketingRequest,
+        MarketingRequest request,
         String username) {
 
     Users user = user_repo.findByUsername(username)
             .orElseThrow(() ->
                     new RuntimeException("User not found"));
 
+    if (mark_repo.findByUser(user).isPresent()) {
+        throw new RuntimeException(
+                "Marketing profile already exists");
+    }
+
     Marketing marketing = new Marketing(
-            marketingRequest.getFullname(),
-            marketingRequest.getEmail(),
+            request.getFullname(),
+            request.getEmail(),
             user
     );
 
@@ -168,6 +175,7 @@ public List<UserResponse> getAllUsers() {
                     ))
             .toList();
 }
+
     public String deleteUser(int id) {
 
         Users user = user_repo.findById(id)
